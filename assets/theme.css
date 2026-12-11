@@ -2,65 +2,60 @@
    every page including the slide deck at /deck/, so the two halves of the site
    cannot drift apart.
 
-   The palette is taken from the project mark in assets/digitalis-icon.png -- a
-   foxglove, which is what digitalis is: violet blooms on a cream ground, with
-   the stem and leaves in green. The values below are sampled from that file
-   rather than approximated, so the site and the icon are literally the same
-   colours.
-
+   Low-glare cool slate ground with indigo and teal accents:
    --primary and --secondary are named for their role, not their hue, because
    the deck uses them semantically: primary marks the guest ARM64 side of a
-   diagram and secondary the host x86_64 side. A future palette can change the
-   colours without the names becoming untrue.
+   diagram (indigo) and secondary the host x86_64 side (teal). A future palette
+   can change the colours without the names becoming untrue.
 
    Light is the default and dark follows the OS. The theme toggle pins an
    explicit choice via :root[data-theme], which must therefore win over the
    media query in both directions -- hence the two attribute blocks rather than
    one. style.css maps these onto the older names its own rules use. */
 :root {
-  --bg: #f5f0e8; --bg2: #ece5da; --surface: #fffdf9;
-  --ink: #241f2e; --muted: #5d5670; --faint: #857e94;
-  --primary: #6d28d9; --primary-soft: rgba(124, 58, 237, 0.10);
-  --secondary: #2d6a4f; --secondary-soft: rgba(64, 145, 108, 0.12);
-  --ok: #2d6a4f; --warn: #8a5a12; --warn-bright: #a76c16;
+  --bg: #f4f6f8; --bg2: #e9edf2; --surface: #ffffff;
+  --ink: #161d26; --muted: #4b5868; --faint: #64748b;
+  --primary: #4338ca; --primary-soft: rgba(67, 56, 202, 0.09);
+  --secondary: #0f766e; --secondary-soft: rgba(15, 118, 110, 0.10);
+  --ok: #0f766e; --warn: #9a5b13; --warn-bright: #b86f1a;
   --on-accent: #ffffff;
-  --line: rgba(36, 31, 46, 0.14); --line-soft: rgba(36, 31, 46, 0.07);
-  --shadow: 0 1px 2px rgba(36, 31, 46, .06), 0 8px 30px rgba(36, 31, 46, .08);
+  --line: #d3dbe4; --line-soft: #e6ebf0;
+  --shadow: 0 1px 2px rgba(22, 29, 38, .05), 0 8px 24px rgba(22, 29, 38, .06);
   --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17131f; --bg2: #110e18; --surface: #211c2c;
-    --ink: #ece9f2; --muted: #a29bb3; --faint: #7a7389;
-    --primary: #a78bfa; --primary-soft: rgba(167, 139, 250, 0.14);
-    --secondary: #52b788; --secondary-soft: rgba(82, 183, 136, 0.14);
-    --ok: #52b788; --warn: #d29922; --warn-bright: #f0b53d;
-    --on-accent: #17131f;
-    --line: rgba(232, 228, 245, 0.13); --line-soft: rgba(232, 228, 245, 0.06);
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 40px rgba(0, 0, 0, .38);
+    --bg: #0f141c; --bg2: #0a0e14; --surface: #171e29;
+    --ink: #e5ebf3; --muted: #93a1b4; --faint: #6d7c90;
+    --primary: #818cf8; --primary-soft: rgba(129, 140, 248, 0.15);
+    --secondary: #2dd4bf; --secondary-soft: rgba(45, 212, 191, 0.14);
+    --ok: #2dd4bf; --warn: #eab308; --warn-bright: #facc15;
+    --on-accent: #0f141c;
+    --line: #283345; --line-soft: #1d2634;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 36px rgba(0, 0, 0, .42);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #17131f; --bg2: #110e18; --surface: #211c2c;
-  --ink: #ece9f2; --muted: #a29bb3; --faint: #7a7389;
-  --primary: #a78bfa; --primary-soft: rgba(167, 139, 250, 0.14);
-  --secondary: #52b788; --secondary-soft: rgba(82, 183, 136, 0.14);
-  --ok: #52b788; --warn: #d29922; --warn-bright: #f0b53d;
-  --on-accent: #17131f;
-  --line: rgba(232, 228, 245, 0.13); --line-soft: rgba(232, 228, 245, 0.06);
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 40px rgba(0, 0, 0, .38);
+  --bg: #0f141c; --bg2: #0a0e14; --surface: #171e29;
+  --ink: #e5ebf3; --muted: #93a1b4; --faint: #6d7c90;
+  --primary: #818cf8; --primary-soft: rgba(129, 140, 248, 0.15);
+  --secondary: #2dd4bf; --secondary-soft: rgba(45, 212, 191, 0.14);
+  --ok: #2dd4bf; --warn: #eab308; --warn-bright: #facc15;
+  --on-accent: #0f141c;
+  --line: #283345; --line-soft: #1d2634;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 36px rgba(0, 0, 0, .42);
 }
 
 :root[data-theme="light"] {
-  --bg: #f5f0e8; --bg2: #ece5da; --surface: #fffdf9;
-  --ink: #241f2e; --muted: #5d5670; --faint: #857e94;
-  --primary: #6d28d9; --primary-soft: rgba(124, 58, 237, 0.10);
-  --secondary: #2d6a4f; --secondary-soft: rgba(64, 145, 108, 0.12);
-  --ok: #2d6a4f; --warn: #8a5a12; --warn-bright: #a76c16;
+  --bg: #f4f6f8; --bg2: #e9edf2; --surface: #ffffff;
+  --ink: #161d26; --muted: #4b5868; --faint: #64748b;
+  --primary: #4338ca; --primary-soft: rgba(67, 56, 202, 0.09);
+  --secondary: #0f766e; --secondary-soft: rgba(15, 118, 110, 0.10);
+  --ok: #0f766e; --warn: #9a5b13; --warn-bright: #b86f1a;
   --on-accent: #ffffff;
-  --line: rgba(36, 31, 46, 0.14); --line-soft: rgba(36, 31, 46, 0.07);
-  --shadow: 0 1px 2px rgba(36, 31, 46, .06), 0 8px 30px rgba(36, 31, 46, .08);
+  --line: #d3dbe4; --line-soft: #e6ebf0;
+  --shadow: 0 1px 2px rgba(22, 29, 38, .05), 0 8px 24px rgba(22, 29, 38, .06);
 }
