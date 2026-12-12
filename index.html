@@ -170,9 +170,9 @@ layout: null
       <h2 class="section-title">Getting Started</h2>
 
       <div class="terminal">
-        <div><span class="comment"># Clone</span></div>
+        <div><span class="comment"># Clone (use -b android16 for AOSP 16, or -b android17 for AOSP 17)</span></div>
         <div><span class="prompt">$ </span><span class="command">mkdir digitalis &amp;&amp; cd digitalis</span></div>
-        <div><span class="prompt">$ </span><span class="command">repo init -b android-latest-release -u git@github.com:DigitalisX64/manifest.git</span></div>
+        <div><span class="prompt">$ </span><span class="command">repo init -b android17 -u git@github.com:DigitalisX64/manifest.git</span></div>
         <div><span class="prompt">$ </span><span class="command">repo sync -c -d --no-tags --force-sync</span></div>
         <div>&nbsp;</div>
         <div><span class="comment"># Build</span></div>
@@ -180,8 +180,8 @@ layout: null
         <div><span class="prompt">$ </span><span class="command">lunch sdk_phone64_x86_64_digitalis-trunk_staging-userdebug</span></div>
         <div><span class="prompt">$ </span><span class="command">m</span></div>
         <div>&nbsp;</div>
-        <div><span class="comment"># Run emulator</span></div>
-        <div><span class="prompt">$ </span><span class="command">emulator -memory 4096 -writable-system -qemu -cpu host &amp;</span></div>
+        <div><span class="comment"># Run emulator (drop -feature VirtioGpu... on AOSP 16)</span></div>
+        <div><span class="prompt">$ </span><span class="command">emulator -memory 4096 -writable-system -feature VirtioGpuNativeSync,VirtioGpuFenceContexts -qemu -cpu host &amp;</span></div>
         <div>&nbsp;</div>
         <div><span class="comment"># Install and test</span></div>
         <div><span class="prompt">$ </span><span class="command">cd sample/hellodigitalis &amp;&amp; ./gradlew assembleDebug</span></div>

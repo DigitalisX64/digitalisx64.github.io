@@ -619,7 +619,7 @@ code {
 .diagram .node-group { cursor: default; }
 .diagram .node-group:hover .node {
   stroke: var(--accent);
-  filter: drop-shadow(0 0 4px rgba(88, 166, 255, 0.35));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 35%, transparent));
 }
 
 .diagram .node-label-top {
@@ -818,7 +818,7 @@ code {
 }
 
 .module-table tbody tr:hover {
-  background: rgba(88, 166, 255, 0.04);
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
 }
 
 /* --- Verified-apps status badges --- */
@@ -835,18 +835,18 @@ code {
 }
 .badge-pass {
   color: var(--ok);
-  background: rgba(63, 185, 80, 0.12);
-  border-color: rgba(63, 185, 80, 0.35);
+  background: var(--secondary-soft);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
 }
 .badge-partial {
   color: var(--warn);
-  background: rgba(210, 153, 34, 0.12);
-  border-color: rgba(210, 153, 34, 0.35);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  border-color: color-mix(in srgb, var(--warn) 35%, transparent);
 }
 .badge-blocked {
   color: var(--muted);
-  background: rgba(139, 148, 158, 0.10);
-  border-color: rgba(139, 148, 158, 0.30);
+  background: color-mix(in srgb, var(--muted) 10%, transparent);
+  border-color: color-mix(in srgb, var(--muted) 30%, transparent);
 }
 /* --- Verified-apps filter (progressive enhancement) --- */
 
@@ -1222,7 +1222,7 @@ code {
 
 .diagram .node-group:hover .node-warn {
   stroke: var(--warn-bright);
-  filter: drop-shadow(0 0 4px rgba(210, 153, 34, 0.4));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--warn) 40%, transparent));
 }
 
 /* --- Home: latest post highlight --- */
@@ -1256,7 +1256,7 @@ code {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--green);
-  border: 1px solid rgba(63, 185, 80, 0.4);
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
   border-radius: 999px;
   padding: 4px 12px;
   white-space: nowrap;
@@ -1672,8 +1672,8 @@ code {
 /* Android-release badge in the app tables, and the per-release nav submenu. */
 .badge-ver {
   color: var(--text);
-  background: rgba(139, 148, 158, 0.10);
-  border-color: rgba(139, 148, 158, 0.30);
+  background: color-mix(in srgb, var(--muted) 10%, transparent);
+  border-color: color-mix(in srgb, var(--muted) 30%, transparent);
   font-size: 0.72rem;
   padding: 2px 7px;
 }
