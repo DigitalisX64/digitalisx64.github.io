@@ -560,11 +560,18 @@ verified:
   - name: 'Twitch'
     package: tv.twitch.android.app
     stack: 'Native player core + Cronet'
-
-# No apps are currently in this state; the section drops out of the page while
-# this list is empty.
     verified_on: [16, 17]
-partial: []
+
+partial:
+  - name: 'Fate/Grand Order (JP)'
+    package: com.aniplex.fategrandorder
+    stack: 'Unity'
+    notes: >-
+      JP 2.141.1 (506) was tested with the Digitalis prebuilt bundle overlaid
+      on a stock Google APIs API 37 AVD. A seeded save loaded and a resumed
+      battle rendered command cards and an attack. The first-run download
+      and the GMS-less reference image have not been checked.
+    verified_on: [17]
 
 blocked:
   - name: 'Penguin Isle'
