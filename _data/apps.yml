@@ -567,11 +567,16 @@ partial:
     package: com.aniplex.fategrandorder
     stack: 'Unity'
     notes: >-
-      JP 2.141.1 (506) was tested with the Digitalis prebuilt bundle overlaid
-      on a stock Google APIs API 37 AVD. A seeded save loaded and a resumed
-      battle rendered command cards and an attack. The first-run download
-      and the GMS-less reference image have not been checked.
-    verified_on: [17]
+      JP 2.141.1 (506) rendered the title screen and a resumed battle (with a
+      seeded save) using the Digitalis prebuilt bundle overlaid on a stock
+      Google APIs API 37 AVD. On GMS-less Digitalis reference images (Android
+      16 and 17), 2.141.1 and 2.142.0 (507) boot cleanly, fetch the initial
+      manifest, and reach the 1.39 GB data-update prompt, but starting the
+      first-run download stalls on a black screen due to an app-side
+      CrashReporter duplicate-key ArgumentException (game.now_state) when
+      Google Play Store/Crashlytics is absent (reproduces identically under
+      interpret-only).
+    verified_on: [16, 17]
 
 blocked:
   - name: 'Penguin Isle'
