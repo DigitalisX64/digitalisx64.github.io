@@ -561,37 +561,31 @@ verified:
     package: tv.twitch.android.app
     stack: 'Native player core + Cronet'
     verified_on: [16, 17]
-
-partial:
   - name: 'Fate/Grand Order (JP)'
     package: com.aniplex.fategrandorder
     stack: 'Unity'
     notes: >-
-      JP 2.141.1 (506) rendered the title screen and a resumed battle (with a
-      seeded save) using the Digitalis prebuilt bundle overlaid on a stock
-      Google APIs API 37 AVD. On GMS-less Digitalis reference images (Android
-      16 and 17), 2.141.1 and 2.142.0 (507) boot cleanly, fetch the initial
-      manifest, and reach the 1.39 GB data-update prompt, but starting the
-      first-run download stalls on a black screen due to an app-side
-      CrashReporter duplicate-key ArgumentException (game.now_state) when
-      Google Play Store/Crashlytics is absent (reproduces identically under
-      interpret-only).
-    verified_on: [16, 17]
-
-blocked:
+      Requires GMS (with Play Store). On Android 17 with GMS, JP 2.142.1 (508)
+      completes the full 1.39 GB first-run download, renders the title screen
+      and opening cutscene, and runs the tutorial battle with no crash. Without
+      GMS/Play Store, starting the first-run download stalls on a black screen
+      due to an app-side CrashReporter duplicate-key ArgumentException
+      (<code>game.now_state</code>).
+    verified_on: [17]
   - name: 'Penguin Isle'
     package: com.fantome.penguinisle
-    reason: >-
-      Needs Google Play services and the Play Store, absent from both AOSP
-      images. 1.73.0 keeps animating its loading screen, but an unhandled
-      Firebase Messaging <code>missing dependency</code> exception in
-      <code>NotificationManager.Initialize</code> aborts
-      <code>IntroControl.Start</code> before scene loading. Traced on Android 17:
-      the game's bundled Google Play availability check returns
-      <code>SERVICE_INVALID (9)</code> and reports the missing Play Store;
-      Firebase rejects this result. Gameplay with Google Play services
-      installed has not been verified.
-    tested_on: [16, 17]
+    stack: 'Unity (IL2CPP)'
+    notes: >-
+      Requires GMS (with Play Store). On Android 17 with GMS, 1.73.0
+      initializes Firebase Analytics and Cloud Messaging without
+      <code>SERVICE_INVALID (9)</code>, renders 3D island gameplay, and builds
+      habitats cleanly. Without GMS/Play Store, Firebase Messaging aborts
+      <code>IntroControl.Start</code> before scene loading.
+    verified_on: [17]
+
+partial: []
+
+blocked:
   - name: 'Clash of Clans'
     package: com.supercell.clashofclans
     reason: >-
