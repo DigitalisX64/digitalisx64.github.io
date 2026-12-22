@@ -625,8 +625,11 @@ blocked:
     reason: >-
       eBay's backend rejects the device. 6.272.0.2 runs and renders its own home
       and sign-in screens, but device registration fails with <em>Invalid
-      Request</em> (<code>errorId=485320</code>) while the Play Integrity API
-      reports no Play Store, so no content loads. The vendor-signed x86_64 build
-      running natively on the same emulator, with no translation at all, fails
-      identically.
+      Request</em> (<code>errorId=485320</code>) and no content loads. This
+      persists even with GMS and Play Store installed (on Android 16, Play
+      Integrity completes attestation and eBay's backend still returns
+      <em>Invalid Request</em>; on Android 17, Play Integrity returns
+      <code>IntegrityServiceException: -12</code>). The vendor-signed x86_64
+      build running natively on the same emulator, with no translation at all,
+      fails identically.
     tested_on: [16, 17]
