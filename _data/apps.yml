@@ -565,23 +565,34 @@ verified:
     package: com.aniplex.fategrandorder
     stack: 'Unity'
     notes: >-
-      Requires GMS (with Play Store). On Android 17 with GMS, JP 2.142.1 (508)
-      completes the full 1.39 GB first-run download, renders the title screen
-      and opening cutscene, and runs the tutorial battle with no crash. Without
-      GMS/Play Store, starting the first-run download stalls on a black screen
-      due to an app-side CrashReporter duplicate-key ArgumentException
+      Requires GMS (with Play Store). On Android 16 and 17 with GMS, JP 2.142.1
+      (508) completes the full 1.39 GB first-run download, renders the title
+      screen and opening cutscene, and runs the tutorial battle with no crash.
+      Without GMS/Play Store, starting the first-run download stalls on a black
+      screen due to an app-side CrashReporter duplicate-key ArgumentException
       (<code>game.now_state</code>).
-    verified_on: [17]
+    verified_on: [16, 17]
   - name: 'Penguin Isle'
     package: com.fantome.penguinisle
     stack: 'Unity (IL2CPP)'
     notes: >-
-      Requires GMS (with Play Store). On Android 17 with GMS, 1.73.0
+      Requires GMS (with Play Store). On Android 16 and 17 with GMS, 1.73.0
       initializes Firebase Analytics and Cloud Messaging without
       <code>SERVICE_INVALID (9)</code>, renders 3D island gameplay, and builds
       habitats cleanly. Without GMS/Play Store, Firebase Messaging aborts
       <code>IntroControl.Start</code> before scene loading.
-    verified_on: [17]
+    verified_on: [16, 17]
+  - name: 'Into the Dead 2'
+    package: com.pikpok.dr2.play
+    stack: 'Unity (IL2CPP)'
+    notes: >-
+      Requires GMS (with Play Store) and the full split bundle including its
+      install-time asset packs. On Android 16 and 17 with GMS, 1.89.2 (24664)
+      loads all bundled asset packs, plays through the intro cutscene, and runs
+      live 3D gameplay with no crash. Without GMS/Play Store, asset-pack sync
+      fails with <code>AssetPackException: -11</code>
+      (<code>PLAY_STORE_NOT_FOUND</code>).
+    verified_on: [16, 17]
 
 partial: []
 
@@ -608,15 +619,6 @@ blocked:
       <code>vxvyhom.W.run</code>), again after an <code>E&nbsp;Report</code>
       line, again with no native frame, and again byte-identical against a
       translator build from before the current optimizer work
-    tested_on: [16, 17]
-  - name: 'Into the Dead 2'
-    package: com.pikpok.dr2.play
-    reason: >-
-      Needs Play Asset Delivery. 1.85.0 (the full arm64 bundle) installs and holds
-      its title screen with no crash, while its asset-pack sync fails with
-      <code>AssetPackException: -11</code> (<code>PLAY_STORE_NOT_FOUND</code>): the
-      game's content downloads through the Play Store, which the GMS-less emulator
-      image does not ship.
     tested_on: [16, 17]
   - name: 'eBay'
     package: com.ebay.mobile
